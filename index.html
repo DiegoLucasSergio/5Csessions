@@ -1,0 +1,455 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Atlántico FS Pista</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+</head><body>
+<style>
+/* Layout: cabecera fija con equipo y perfil, barra de secciones deslizable, vistas en tarjetas; móvil primero */
+:root{
+  --bg:#eef1f5; --surface:#ffffff; --sunk:#e3e8ef; --fg:#121a26; --muted:#5a6678; --line:#d3dae4;
+  --court:#16325c; --court-ink:#ffffff; --accent:#e8742a; --accent-soft:#fbe6d7;
+  --ok:#1f8a5b; --ok-soft:#dcf1e7; --warn:#b7791f; --warn-soft:#f8ecd2; --bad:#c0392b; --bad-soft:#f7dcd8; --key:#d0021b;
+  --f-display:"Saira Condensed","Arial Narrow",sans-serif;
+  --f-body:"Public Sans",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d131c; --surface:#151d29; --sunk:#1c2635; --fg:#e7ecf3; --muted:#94a1b4; --line:#2a3546;
+  --court:#1d3f73; --court-ink:#ffffff; --accent:#f08a45; --accent-soft:#3a2617;
+  --ok:#4cc38a; --ok-soft:#163327; --warn:#e0a53f; --warn-soft:#3a2d14; --bad:#ef6b5b; --bad-soft:#3d1c18; --key:#ff5a5a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d131c; --surface:#151d29; --sunk:#1c2635; --fg:#e7ecf3; --muted:#94a1b4; --line:#2a3546;
+  --court:#1d3f73; --court-ink:#ffffff; --accent:#f08a45; --accent-soft:#3a2617;
+  --ok:#4cc38a; --ok-soft:#163327; --warn:#e0a53f; --warn-soft:#3a2d14; --bad:#ef6b5b; --bad-soft:#3d1c18; --key:#ff5a5a; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--court)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;letter-spacing:.01em;margin:0;line-height:1.05;text-wrap:balance}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+
+/* Login */
+#login{min-height:100svh;display:grid;place-items:center;padding-block:40px;background:var(--court);color:var(--court-ink)}
+.login-card{width:100%;max-width:480px;display:grid;gap:22px}
+.court-mark{width:100%;max-width:100%;height:auto;display:block;opacity:.9}
+.login-card h1{font-size:clamp(2.4rem,9vw,3.6rem);text-transform:uppercase}
+.login-card p{margin:0;opacity:.85}
+.role-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role-btn{border:2px solid rgba(255,255,255,.35);background:transparent;color:var(--court-ink);border-radius:10px;padding:14px;cursor:pointer;text-align:left}
+.role-btn b{display:block;font-family:var(--f-display);font-size:1.4rem;text-transform:uppercase}
+.role-btn[aria-pressed="true"]{border-color:var(--accent);background:rgba(232,116,42,.18)}
+.profiles{display:grid;gap:8px}
+.profile{display:flex;align-items:center;gap:12px;border:0;border-radius:10px;background:rgba(255,255,255,.08);color:var(--court-ink);padding:10px 12px;cursor:pointer;text-align:left}
+.profile:hover{background:rgba(255,255,255,.16)}
+.dorsal{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-family:var(--f-display);font-weight:800;font-size:1.25rem}
+.login-note{font-size:.8rem;opacity:.7}
+
+/* App shell */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--court);color:var(--court-ink)}
+.top-row{display:flex;align-items:center;gap:12px;padding-block:10px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em}
+.brand small{display:block;font-family:var(--f-body);font-weight:500;font-size:.75rem;text-transform:none;opacity:.75;letter-spacing:0}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;min-width:0}
+.who .name{font-weight:600;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.who .role{font-size:.72rem;opacity:.75}
+.btn-out{border:1px solid rgba(255,255,255,.4);background:transparent;color:var(--court-ink);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.8rem}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;color:var(--court-ink);text-decoration:none;padding:7px 12px;border-radius:999px;font-weight:600;font-size:.88rem;opacity:.8}
+nav.tabs a[aria-current="page"]{background:var(--accent);opacity:1}
+main{padding-block:20px 56px}
+.view-head{display:flex;flex-wrap:wrap;align-items:end;gap:8px 16px;margin-bottom:16px}
+.view-head h2{font-size:2rem;text-transform:uppercase}
+.tables{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.tchip{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:2px 6px;background:var(--surface);cursor:pointer}
+.tchip:hover{border-color:var(--accent);color:var(--fg)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.card h3{font-size:1.25rem;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card.hero{background:var(--court);color:var(--court-ink);border-color:transparent}
+.card.hero .muted{color:inherit;opacity:.75}
+.eyebrow{font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:4px}
+.card.hero .eyebrow{color:#ffd2b3}
+.big{font-family:var(--f-display);font-size:2.6rem;font-weight:800;line-height:1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:.9rem}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:500}
+.card.hero .kv dt{color:inherit;opacity:.7}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;text-transform:uppercase;letter-spacing:.03em;font-family:var(--f-body)}
+.p-ok{background:var(--ok-soft);color:var(--ok)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-bad{background:var(--bad-soft);color:var(--bad)}
+.p-acc{background:var(--accent-soft);color:var(--accent)}
+.p-mut{background:var(--sunk);color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{background:var(--sunk);border-radius:10px;padding:10px 12px}
+.stat .v{font-family:var(--f-display);font-weight:800;font-size:1.8rem;line-height:1}
+.stat .l{font-size:.75rem;color:var(--muted)}
+.list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:var(--sunk);min-width:0}
+.row.btnrow{border:0;width:100%;text-align:left;cursor:pointer}
+.row.btnrow:hover{outline:1px solid var(--accent)}
+.row.sel{outline:2px solid var(--accent)}
+.row .grow{flex:1;min-width:0}
+.row .t{font-weight:600}
+.row .s{font-size:.8rem;color:var(--muted)}
+.date{flex:none;width:52px;text-align:center;border-radius:8px;background:var(--surface);padding:4px 0;font-family:var(--f-display);line-height:1}
+.date b{display:block;font-size:1.5rem}
+.date span{font-size:.7rem;text-transform:uppercase;color:var(--muted)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.85rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:.72rem;color:var(--muted);font-weight:600;background:var(--sunk)}
+th.pk{color:var(--key);font-weight:800}
+th.fk{font-style:italic}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.timeline{position:relative;height:46px;border-radius:8px;background:var(--sunk);overflow:hidden;margin-block:8px 4px}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 8px;font-size:.75rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;border-right:2px solid var(--surface)}
+.seg.Preparatorio{background:#3c6fb6}.seg.Competitivo{background:var(--court)}.seg.Transición{background:#7b8798}
+.today{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--accent)}
+.axis{display:flex;justify-content:space-between;font-size:.7rem;color:var(--muted);font-family:var(--f-mono)}
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+.chart .bar{fill:var(--court)}
+.chart .bar.hl{fill:var(--accent)}
+.chart .grid{stroke:var(--line)}
+.chart .vl{fill:var(--fg);font-weight:600}
+.dots{display:inline-flex;gap:3px}
+.dots i{width:10px;height:10px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--ok)}
+.dots.mid i.on{background:var(--warn)}
+.dots.low i.on{background:var(--bad)}
+.seltool{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.seltool button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.85rem}
+.seltool button[aria-pressed="true"]{background:var(--court);color:var(--court-ink);border-color:var(--court)}
+form.well{display:grid;gap:12px}
+.scale{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:8px}
+.scale .opts{display:flex;gap:6px}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label.o{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;background:var(--sunk);cursor:pointer;font-weight:700}
+.scale input:checked+label.o{background:var(--accent);color:#fff}
+.scale input:focus-visible+label.o{outline:2px solid var(--accent)}
+.btn{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;justify-self:start}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:40}
+.key{color:var(--key);font-weight:700}
+.note{font-size:.8rem;color:var(--muted);margin-top:8px}
+.tbl-sec{display:grid;gap:22px}
+.tbl-sec h3{font-size:1.3rem}
+.tbl-sec p{margin:2px 0 8px;font-size:.85rem;color:var(--muted)}
+@media (max-width:520px){.view-head h2{font-size:1.6rem}.big{font-size:2.1rem}.scale{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="login" class="pad">
+  <div class="login-card">
+    <svg class="court-mark" viewBox="0 0 400 200" aria-hidden="true">
+      <rect x="2" y="2" width="396" height="196" rx="4" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+      <line x1="200" y1="2" x2="200" y2="198" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+      <circle cx="200" cy="100" r="30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3"/>
+      <path d="M2 40 A60 60 0 0 1 62 100 A60 60 0 0 1 2 160" fill="none" stroke="#e8742a" stroke-width="3"/>
+      <path d="M398 40 A60 60 0 0 0 338 100 A60 60 0 0 0 398 160" fill="none" stroke="#e8742a" stroke-width="3"/>
+      <circle cx="80" cy="100" r="3" fill="#fff"/><circle cx="320" cy="100" r="3" fill="#fff"/>
+    </svg>
+    <div>
+      <div class="eyebrow" style="color:#ffd2b3">CD Atlántico FS · Sénior A · Temporada 2026/27</div>
+      <h1>Entra en la pista</h1>
+    </div>
+    <p>Elige cómo entras. Los jugadores ven sus propias sesiones, cargas y estadísticas; el cuerpo técnico ve las de toda la plantilla.</p>
+    <div class="role-row" role="group" aria-label="Tipo de usuario">
+      <button class="role-btn" id="r-jug" aria-pressed="true"><b>Jugador</b><span>Mi temporada</span></button>
+      <button class="role-btn" id="r-ct" aria-pressed="false"><b>Cuerpo técnico</b><span>Toda la plantilla</span></button>
+    </div>
+    <div class="profiles" id="profiles"></div>
+    <p class="login-note">Datos de ejemplo. En la app real se entra con el Email y la Contraseña de las tablas JUGADOR o CUERPO_TECNICO.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap pad">
+      <div class="top-row">
+        <div class="brand">Atlántico FS<small id="team-sub"></small></div>
+        <div class="who"><div style="min-width:0;text-align:right"><div class="name" id="who-name"></div><div class="role" id="who-role"></div></div><button class="btn-out" id="logout">Salir</button></div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+    </div>
+  </header>
+  <main class="wrap pad" id="view"></main>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const DB={"EQUIPO": [{"CodEquipo": "EQ01", "Nombre": "Sénior A", "Club": "CD Atlántico FS", "Categoría": "Sénior", "Género": "Masculino", "División": "Segunda División"}, {"CodEquipo": "EQ02", "Nombre": "Juvenil A", "Club": "CD Atlántico FS", "Categoría": "Juvenil", "Género": "Masculino", "División": "Liga Nacional Juvenil"}], "CUERPO_TECNICO": [{"DNI": "33200001X", "Nombre": "Laura", "Apellidos": "Pena Iglesias", "Cargo": "Primer entrenador", "Titulación": "Entrenadora Nacional de Fútbol Sala", "Teléfono": "600 333 441", "Email": "laura.pena@atlanticofs.es", "Contraseña": "(cifrada)"}, {"DNI": "33200002Y", "Nombre": "Marcos", "Apellidos": "Rial Fernández", "Cargo": "Preparador físico", "Titulación": "Grado en CAFYD", "Teléfono": "600 333 442", "Email": "marcos.rial@atlanticofs.es", "Contraseña": "(cifrada)"}, {"DNI": "33200003Z", "Nombre": "Iria", "Apellidos": "Souto Mosquera", "Cargo": "Fisioterapeuta", "Titulación": "Grado en Fisioterapia", "Teléfono": "600 333 443", "Email": "iria.souto@atlanticofs.es", "Contraseña": "(cifrada)"}], "DIRIGE": [{"CodEquipo": "EQ01", "DNI_CT": "33200001X", "FechaIncorporación": "01/07/2025"}, {"CodEquipo": "EQ01", "DNI_CT": "33200002Y", "FechaIncorporación": "01/07/2024"}, {"CodEquipo": "EQ01", "DNI_CT": "33200003Z", "FechaIncorporación": "01/08/2025"}, {"CodEquipo": "EQ02", "DNI_CT": "33200002Y", "FechaIncorporación": "15/07/2026"}], "JUGADOR": [{"DNI": "53100001A", "Nombre": "Hugo", "Apellidos": "Varela Castro", "FechaNacimiento": "14/03/2001", "Género": "Masculino", "Posición": "Portero", "Dorsal": "1", "Altura": "182", "Peso": "79,5", "PiernaDominante": "Diestra", "AñosFederado": "9", "Teléfono": "600 111 221", "Email": "hugo.varela@atlanticofs.es", "Contraseña": "(cifrada)", "CodEquipo": "EQ01"}, {"DNI": "53100002B", "Nombre": "Adrián", "Apellidos": "Lema Pazos", "FechaNacimiento": "02/07/1999", "Género": "Masculino", "Posición": "Cierre", "Dorsal": "5", "Altura": "178", "Peso": "76,0", "PiernaDominante": "Diestra", "AñosFederado": "12", "Teléfono": "600 111 222", "Email": "adrian.lema@atlanticofs.es", "Contraseña": "(cifrada)", "CodEquipo": "EQ01"}, {"DNI": "53100003C", "Nombre": "Brais", "Apellidos": "Otero Gil", "FechaNacimiento": "21/11/2003", "Género": "Masculino", "Posición": "Ala", "Dorsal": "10", "Altura": "172", "Peso": "68,2", "PiernaDominante": "Zurda", "AñosFederado": "8", "Teléfono": "600 111 223", "Email": "brais.otero@atlanticofs.es", "Contraseña": "(cifrada)", "CodEquipo": "EQ01"}, {"DNI": "53100004D", "Nombre": "Iago", "Apellidos": "Romero Sanmartín", "FechaNacimiento": "09/05/2000", "Género": "Masculino", "Posición": "Pívot", "Dorsal": "9", "Altura": "184", "Peso": "82,4", "PiernaDominante": "Diestra", "AñosFederado": "11", "Teléfono": "600 111 224", "Email": "iago.romero@atlanticofs.es", "Contraseña": "(cifrada)", "CodEquipo": "EQ01"}], "MACROCICLO": [{"CodMacrociclo": "MAC01", "Nombre": "Sénior A 2026/27", "Temporada": "2026/27", "FechaInicio": "01/08/2026", "FechaFin": "31/05/2027", "ObjetivoGeneral": "Clasificar para el play-off de ascenso", "ModeloPeriodización": "Periodización táctica", "CodEquipo": "EQ01"}, {"CodMacrociclo": "MAC02", "Nombre": "Juvenil A 2026/27", "Temporada": "2026/27", "FechaInicio": "01/08/2026", "FechaFin": "31/05/2027", "ObjetivoGeneral": "Permanencia y formación", "ModeloPeriodización": "Tradicional", "CodEquipo": "EQ02"}], "MESOCICLO": [{"CodMesociclo": "ME01", "Nombre": "Pretemporada", "Tipo": "Preparatorio", "FechaInicio": "01/08/2026", "FechaFin": "13/09/2026", "Objetivo": "Resistencia intermitente y fuerza base", "CodMacrociclo": "MAC01"}, {"CodMesociclo": "ME02", "Nombre": "Primera vuelta", "Tipo": "Competitivo", "FechaInicio": "14/09/2026", "FechaFin": "20/12/2026", "Objetivo": "Mantener el rendimiento en liga", "CodMacrociclo": "MAC01"}, {"CodMesociclo": "ME03", "Nombre": "Parón navideño", "Tipo": "Transición", "FechaInicio": "21/12/2026", "FechaFin": "06/01/2027", "Objetivo": "Recuperación activa", "CodMacrociclo": "MAC01"}], "MICROCICLO": [{"CodMicrociclo": "MI13", "NºSemana": "13", "Tipo": "Competitivo", "FechaInicio": "26/10/2026", "FechaFin": "01/11/2026", "CargaPlanificada": "1900", "Objetivo": "Preparar partido contra Ría Norte FS", "CodMesociclo": "ME02"}, {"CodMicrociclo": "MI14", "NºSemana": "14", "Tipo": "Competitivo", "FechaInicio": "02/11/2026", "FechaFin": "08/11/2026", "CargaPlanificada": "1850", "Objetivo": "Preparar partido contra Valle Verde FS", "CodMesociclo": "ME02"}, {"CodMicrociclo": "MI15", "NºSemana": "15", "Tipo": "Carga", "FechaInicio": "09/11/2026", "FechaFin": "15/11/2026", "CargaPlanificada": "2200", "Objetivo": "Semana sin partido: bloque de fuerza", "CodMesociclo": "ME02"}], "SESION": [{"CodSesión": "S1401", "Fecha": "02/11/2026", "Hora": "19:30", "Duración": "75", "Lugar": "Pabellón municipal", "Tipo": "Recuperación", "Objetivo": "Recuperación post-partido y movilidad", "RPEPrevisto": "3", "Estado": "Realizada", "CodMicrociclo": "MI14", "DNI_CT": "33200002Y"}, {"CodSesión": "S1402", "Fecha": "03/11/2026", "Hora": "19:30", "Duración": "90", "Lugar": "Pabellón municipal", "Tipo": "Física-táctica", "Objetivo": "Fuerza de tren inferior y superioridad 4+1", "RPEPrevisto": "7", "Estado": "Realizada", "CodMicrociclo": "MI14", "DNI_CT": "33200001X"}, {"CodSesión": "S1403", "Fecha": "05/11/2026", "Hora": "19:30", "Duración": "90", "Lugar": "Pabellón municipal", "Tipo": "Física", "Objetivo": "Sprints repetidos y estrategia", "RPEPrevisto": "8", "Estado": "Planificada", "CodMicrociclo": "MI14", "DNI_CT": "33200002Y"}], "EJERCICIO": [{"CodEjercicio": "E01", "Nombre": "Rondo 4x2", "Descripción": "Conservación en 12x12 m a dos toques", "Contenido": "Técnico", "ZonaCorporal": "Global", "Material": "Balones, conos y petos", "Ejemplo": "rondo_4x2.mp4"}, {"CodEjercicio": "E02", "Nombre": "Sentadilla trasera", "Descripción": "Sentadilla con barra hasta 90º", "Contenido": "Fuerza", "ZonaCorporal": "Tren inferior", "Material": "Barra y discos", "Ejemplo": "sentadilla.mp4"}, {"CodEjercicio": "E03", "Nombre": "Sprints repetidos", "Descripción": "Sprints de 20 m con 20 s de pausa", "Contenido": "Velocidad", "ZonaCorporal": "Tren inferior", "Material": "Conos y células fotoeléctricas", "Ejemplo": "rsa_20m.mp4"}, {"CodEjercicio": "E04", "Nombre": "Superioridad 4+1 contra 3", "Descripción": "Ataque con portero-jugador contra tres defensores", "Contenido": "Táctico", "ZonaCorporal": "Global", "Material": "Balones, petos y porterías", "Ejemplo": "superioridad.mp4"}], "COMPONE": [{"CodSesión": "S1402", "CodEjercicio": "E01", "Orden": "1", "Parte": "Calentamiento", "Series": "2", "Repeticiones": "1", "DuraciónSerie": "5", "Descanso": "1", "RPEPrevisto": "4", "VelocidadEjecución": "Alta"}, {"CodSesión": "S1402", "CodEjercicio": "E02", "Orden": "2", "Parte": "Principal", "Series": "4", "Repeticiones": "5", "DuraciónSerie": "2", "Descanso": "3", "RPEPrevisto": "8", "VelocidadEjecución": "Máxima intención"}, {"CodSesión": "S1402", "CodEjercicio": "E04", "Orden": "3", "Parte": "Principal", "Series": "3", "Repeticiones": "6", "DuraciónSerie": "4", "Descanso": "2", "RPEPrevisto": "7", "VelocidadEjecución": "Alta"}, {"CodSesión": "S1403", "CodEjercicio": "E03", "Orden": "1", "Parte": "Principal", "Series": "2", "Repeticiones": "6", "DuraciónSerie": "3", "Descanso": "4", "RPEPrevisto": "9", "VelocidadEjecución": "Máxima"}], "ASISTE": [{"CodSesión": "S1401", "DNI_Jugador": "53100004D", "Minutos": "75", "RPE": "3", "FCMedia": "112", "FCMáx": "145", "DistanciaTotal": "2650", "DistanciaAltaIntensidad": "40", "Sprints": "0", "Aceleraciones": "12", "Deceleraciones": "10", "Observaciones": "Sin incidencias", "HorasSueño": "7,0", "CalidadSueño": "4", "Fatiga": "4", "DolorMuscular": "4", "Estrés": "4", "EstadoÁnimo": "4"}, {"CodSesión": "S1402", "DNI_Jugador": "53100001A", "Minutos": "90", "RPE": "6", "FCMedia": "138", "FCMáx": "176", "DistanciaTotal": "3120", "DistanciaAltaIntensidad": "145", "Sprints": "4", "Aceleraciones": "38", "Deceleraciones": "35", "Observaciones": "Sin incidencias", "HorasSueño": "8,0", "CalidadSueño": "5", "Fatiga": "4", "DolorMuscular": "4", "Estrés": "4", "EstadoÁnimo": "5"}, {"CodSesión": "S1402", "DNI_Jugador": "53100002B", "Minutos": "90", "RPE": "7", "FCMedia": "152", "FCMáx": "188", "DistanciaTotal": "5480", "DistanciaAltaIntensidad": "610", "Sprints": "14", "Aceleraciones": "72", "Deceleraciones": "69", "Observaciones": "Sin incidencias", "HorasSueño": "7,5", "CalidadSueño": "4", "Fatiga": "3", "DolorMuscular": "3", "Estrés": "4", "EstadoÁnimo": "4"}, {"CodSesión": "S1402", "DNI_Jugador": "53100003C", "Minutos": "90", "RPE": "7", "FCMedia": "155", "FCMáx": "191", "DistanciaTotal": "5820", "DistanciaAltaIntensidad": "702", "Sprints": "17", "Aceleraciones": "80", "Deceleraciones": "76", "Observaciones": "Molestias leves en aductor", "HorasSueño": "6,0", "CalidadSueño": "3", "Fatiga": "2", "DolorMuscular": "2", "Estrés": "3", "EstadoÁnimo": "3"}], "EJECUTA": [{"DNI_Jugador": "53100001A", "CodEjercicio": "E02", "Fecha": "03/11/2026", "SeriesRealizadas": "4", "RepeticionesRealizadas": "5", "CargaKg": "85", "%1RM": "80", "VelocidadMedia": "0,58", "RPE": "7"}, {"DNI_Jugador": "53100002B", "CodEjercicio": "E02", "Fecha": "03/11/2026", "SeriesRealizadas": "4", "RepeticionesRealizadas": "5", "CargaKg": "100", "%1RM": "80", "VelocidadMedia": "0,62", "RPE": "8"}, {"DNI_Jugador": "53100003C", "CodEjercicio": "E02", "Fecha": "03/11/2026", "SeriesRealizadas": "4", "RepeticionesRealizadas": "5", "CargaKg": "75", "%1RM": "80", "VelocidadMedia": "0,70", "RPE": "8"}, {"DNI_Jugador": "53100002B", "CodEjercicio": "E02", "Fecha": "27/10/2026", "SeriesRealizadas": "4", "RepeticionesRealizadas": "6", "CargaKg": "94", "%1RM": "75", "VelocidadMedia": "0,66", "RPE": "7"}], "PARTIDO": [{"CodPartido": "P06", "Fecha": "28/10/2026", "Hora": "20:30", "Rival": "Monte Alto FS", "Competición": "Copa", "Jornada": "Ronda 2", "Condición": "Visitante", "Pabellón": "Pabellón de Monte Alto", "GolesFavor": "3", "GolesContra": "3", "FaltasCometidas": "5", "CodMicrociclo": "MI13"}, {"CodPartido": "P07", "Fecha": "31/10/2026", "Hora": "18:00", "Rival": "Ría Norte FS", "Competición": "Liga", "Jornada": "Jornada 7", "Condición": "Local", "Pabellón": "Pabellón municipal", "GolesFavor": "4", "GolesContra": "2", "FaltasCometidas": "4", "CodMicrociclo": "MI13"}], "JUEGA": [{"CodPartido": "P07", "DNI_Jugador": "53100001A", "Titular": "Sí", "MinutosJugados": "40,0", "Rotaciones": "1", "Goles": "0", "Asistencias": "0", "TirosAPuerta": "0", "TirosFuera": "0", "Pérdidas": "1", "Recuperaciones": "2", "FaltasCometidas": "0", "TarjetasAmarillas": "0", "TarjetaRoja": "No", "Paradas": "11", "GolesEncajados": "2", "RPE": "7", "DistanciaTotal": "2100", "Sprints": "3", "Valoración": "8"}, {"CodPartido": "P07", "DNI_Jugador": "53100002B", "Titular": "Sí", "MinutosJugados": "26,5", "Rotaciones": "6", "Goles": "1", "Asistencias": "1", "TirosAPuerta": "2", "TirosFuera": "1", "Pérdidas": "2", "Recuperaciones": "5", "FaltasCometidas": "2", "TarjetasAmarillas": "1", "TarjetaRoja": "No", "Paradas": "0", "GolesEncajados": "0", "RPE": "8", "DistanciaTotal": "3450", "Sprints": "12", "Valoración": "7"}, {"CodPartido": "P07", "DNI_Jugador": "53100003C", "Titular": "No", "MinutosJugados": "18,2", "Rotaciones": "7", "Goles": "2", "Asistencias": "0", "TirosAPuerta": "4", "TirosFuera": "2", "Pérdidas": "3", "Recuperaciones": "3", "FaltasCometidas": "1", "TarjetasAmarillas": "0", "TarjetaRoja": "No", "Paradas": "0", "GolesEncajados": "0", "RPE": "8", "DistanciaTotal": "2780", "Sprints": "15", "Valoración": "8"}, {"CodPartido": "P07", "DNI_Jugador": "53100004D", "Titular": "Sí", "MinutosJugados": "22,4", "Rotaciones": "6", "Goles": "1", "Asistencias": "2", "TirosAPuerta": "3", "TirosFuera": "3", "Pérdidas": "2", "Recuperaciones": "2", "FaltasCometidas": "1", "TarjetasAmarillas": "0", "TarjetaRoja": "No", "Paradas": "0", "GolesEncajados": "0", "RPE": "7", "DistanciaTotal": "3010", "Sprints": "10", "Valoración": "7"}], "TEST": [{"CodTest": "TS01", "Nombre": "CMJ", "Tipo": "Potencia", "Unidad": "cm", "Protocolo": "3 intentos, se registra el mejor"}, {"CodTest": "TS02", "Nombre": "Sprint 10 m", "Tipo": "Velocidad", "Unidad": "s", "Protocolo": "Salida parada, células fotoeléctricas"}, {"CodTest": "TS03", "Nombre": "1RM sentadilla", "Tipo": "Fuerza", "Unidad": "kg", "Protocolo": "Aproximación progresiva hasta el máximo"}, {"CodTest": "TS04", "Nombre": "FIET", "Tipo": "Resistencia", "Unidad": "km/h", "Protocolo": "Test intermitente de fútbol sala, velocidad final"}], "EVALUA": [{"DNI_Jugador": "53100001A", "CodTest": "TS03", "Fecha": "10/09/2026", "Resultado": "106", "Observaciones": "Sin incidencias"}, {"DNI_Jugador": "53100002B", "CodTest": "TS03", "Fecha": "10/09/2026", "Resultado": "125", "Observaciones": "Sin incidencias"}, {"DNI_Jugador": "53100003C", "CodTest": "TS03", "Fecha": "10/09/2026", "Resultado": "94", "Observaciones": "Sin incidencias"}, {"DNI_Jugador": "53100002B", "CodTest": "TS01", "Fecha": "10/09/2026", "Resultado": "41,5", "Observaciones": "Sin incidencias"}, {"DNI_Jugador": "53100002B", "CodTest": "TS01", "Fecha": "22/10/2026", "Resultado": "43,0", "Observaciones": "Mejora tras el bloque de fuerza"}], "DIAGNOSTICA": [{"DNI_Jugador": "53100004D", "DNI_CT": "33200003Z", "FechaLesión": "20/09/2026", "Tipo": "Esguince", "ZonaCorporal": "Tobillo derecho", "Gravedad": "Leve", "Mecanismo": "Contacto en disputa", "FechaAltaPrevista": "30/09/2026", "FechaAlta": "29/09/2026", "Tratamiento": "Vendaje funcional y propiocepción"}, {"DNI_Jugador": "53100003C", "DNI_CT": "33200003Z", "FechaLesión": "12/10/2026", "Tipo": "Sobrecarga muscular", "ZonaCorporal": "Aductor izquierdo", "Gravedad": "Leve", "Mecanismo": "Cambio de dirección", "FechaAltaPrevista": "19/10/2026", "FechaAlta": "18/10/2026", "Tratamiento": "Fisioterapia y descarga"}]};
+const META={"EQUIPO": {"kind": "E", "desc": "Equipos del club que usan la app.", "cols": [{"k": "CodEquipo", "label": "CodEquipo", "type": "Texto", "role": "pk"}, {"k": "Nombre", "label": "Nombre", "type": "Texto", "role": ""}, {"k": "Club", "label": "Club", "type": "Texto", "role": ""}, {"k": "Categoría", "label": "Categoría", "type": "Texto", "role": ""}, {"k": "Género", "label": "Género", "type": "Texto", "role": ""}, {"k": "División", "label": "División", "type": "Texto", "role": ""}]}, "CUERPO_TECNICO": {"kind": "E", "desc": "Miembros del staff. Email y Contraseña sirven para entrar en la app.", "cols": [{"k": "DNI", "label": "DNI", "type": "Texto", "role": "pk"}, {"k": "Nombre", "label": "Nombre", "type": "Texto", "role": ""}, {"k": "Apellidos", "label": "Apellidos", "type": "Texto", "role": ""}, {"k": "Cargo", "label": "Cargo", "type": "Texto", "role": ""}, {"k": "Titulación", "label": "Titulación", "type": "Texto", "role": ""}, {"k": "Teléfono", "label": "Teléfono", "type": "Texto", "role": ""}, {"k": "Email", "label": "Email", "type": "Texto", "role": ""}, {"k": "Contraseña", "label": "Contraseña", "type": "Texto", "role": ""}]}, "DIRIGE": {"kind": "C", "desc": "Qué miembros del staff trabajan con qué equipo (N:M).", "cols": [{"k": "CodEquipo", "label": "CodEquipo", "type": "Texto", "role": "pkfk"}, {"k": "DNI_CT", "label": "DNI_CT", "type": "Texto", "role": "pkfk"}, {"k": "FechaIncorporación", "label": "FechaIncorporación", "type": "Fecha", "role": ""}]}, "JUGADOR": {"kind": "E", "desc": "Plantilla. Cada jugador tiene una sola posición habitual.", "cols": [{"k": "DNI", "label": "DNI", "type": "Texto", "role": "pk"}, {"k": "Nombre", "label": "Nombre", "type": "Texto", "role": ""}, {"k": "Apellidos", "label": "Apellidos", "type": "Texto", "role": ""}, {"k": "FechaNacimiento", "label": "FechaNacimiento", "type": "Fecha", "role": ""}, {"k": "Género", "label": "Género", "type": "Texto", "role": ""}, {"k": "Posición", "label": "Posición", "type": "Texto", "role": ""}, {"k": "Dorsal", "label": "Dorsal", "type": "Número", "role": ""}, {"k": "Altura", "label": "Altura (cm)", "type": "Número", "role": ""}, {"k": "Peso", "label": "Peso (kg)", "type": "Decimal", "role": ""}, {"k": "PiernaDominante", "label": "PiernaDominante", "type": "Texto", "role": ""}, {"k": "AñosFederado", "label": "AñosFederado", "type": "Número", "role": ""}, {"k": "Teléfono", "label": "Teléfono", "type": "Texto", "role": ""}, {"k": "Email", "label": "Email", "type": "Texto", "role": ""}, {"k": "Contraseña", "label": "Contraseña", "type": "Texto", "role": ""}, {"k": "CodEquipo", "label": "CodEquipo", "type": "Texto", "role": "fk"}]}, "MACROCICLO": {"kind": "E", "desc": "Planificación anual de un equipo. La temporada pasa a ser un atributo (antes era la tabla TEMPORADA).", "cols": [{"k": "CodMacrociclo", "label": "CodMacrociclo", "type": "Texto", "role": "pk"}, {"k": "Nombre", "label": "Nombre", "type": "Texto", "role": ""}, {"k": "Temporada", "label": "Temporada", "type": "Texto", "role": ""}, {"k": "FechaInicio", "label": "FechaInicio", "type": "Fecha", "role": ""}, {"k": "FechaFin", "label": "FechaFin", "type": "Fecha", "role": ""}, {"k": "ObjetivoGeneral", "label": "ObjetivoGeneral", "type": "Texto", "role": ""}, {"k": "ModeloPeriodización", "label": "ModeloPeriodización", "type": "Texto", "role": ""}, {"k": "CodEquipo", "label": "CodEquipo", "type": "Texto", "role": "fk"}]}, "MESOCICLO": {"kind": "E", "desc": "Bloques de varias semanas dentro del macrociclo.", "cols": [{"k": "CodMesociclo", "label": "CodMesociclo", "type": "Texto", "role": "pk"}, {"k": "Nombre", "label": "Nombre", "type": "Texto", "role": ""}, {"k": "Tipo", "label": "Tipo", "type": "Texto", "role": ""}, {"k": "FechaInicio", "label": "FechaInicio", "type": "Fecha", "role": ""}, {"k": "FechaFin", "label": "FechaFin", "type": "Fecha", "role": ""}, {"k": "Objetivo", "label": "Objetivo", "type": "Texto", "role": ""}, {"k": "CodMacrociclo", "label": "CodMacrociclo", "type": "Texto", "role": "fk"}]}, "MICROCICLO": {"kind": "E", "desc": "Semanas de entrenamiento. La carga planificada va en unidades arbitrarias (UA = RPE × minutos).", "cols": [{"k": "CodMicrociclo", "label": "CodMicrociclo", "type": "Texto", "role": "pk"}, {"k": "NºSemana", "label": "NºSemana", "type": "Número", "role": ""}, {"k": "Tipo", "label": "Tipo", "type": "Texto", "role": ""}, {"k": "FechaInicio", "label": "FechaInicio", "type": "Fecha", "role": ""}, {"k": "FechaFin", "label": "FechaFin", "type": "Fecha", "role": ""}, {"k": "CargaPlanificada", "label": "CargaPlanificada (UA)", "type": "Número", "role": ""}, {"k": "Objetivo", "label": "Objetivo", "type": "Texto", "role": ""}, {"k": "CodMesociclo", "label": "CodMesociclo", "type": "Texto", "role": "fk"}]}, "SESION": {"kind": "E", "desc": "Cada entrenamiento. El estado indica si ya se ha hecho.", "cols": [{"k": "CodSesión", "label": "CodSesión", "type": "Texto", "role": "pk"}, {"k": "Fecha", "label": "Fecha", "type": "Fecha", "role": ""}, {"k": "Hora", "label": "Hora", "type": "Hora", "role": ""}, {"k": "Duración", "label": "Duración (min)", "type": "Número", "role": ""}, {"k": "Lugar", "label": "Lugar", "type": "Texto", "role": ""}, {"k": "Tipo", "label": "Tipo", "type": "Texto", "role": ""}, {"k": "Objetivo", "label": "Objetivo", "type": "Texto", "role": ""}, {"k": "RPEPrevisto", "label": "RPEPrevisto", "type": "Número", "role": ""}, {"k": "Estado", "label": "Estado", "type": "Texto", "role": ""}, {"k": "CodMicrociclo", "label": "CodMicrociclo", "type": "Texto", "role": "fk"}, {"k": "DNI_CT", "label": "DNI_CT", "type": "Texto", "role": "fk"}]}, "EJERCICIO": {"kind": "E", "desc": "Catálogo de ejercicios reutilizables. Un solo contenido y una sola zona corporal por ejercicio.", "cols": [{"k": "CodEjercicio", "label": "CodEjercicio", "type": "Texto", "role": "pk"}, {"k": "Nombre", "label": "Nombre", "type": "Texto", "role": ""}, {"k": "Descripción", "label": "Descripción", "type": "Texto", "role": ""}, {"k": "Contenido", "label": "Contenido", "type": "Texto", "role": ""}, {"k": "ZonaCorporal", "label": "ZonaCorporal", "type": "Texto", "role": ""}, {"k": "Material", "label": "Material", "type": "Texto", "role": ""}, {"k": "Ejemplo", "label": "Ejemplo", "type": "Texto", "role": ""}]}, "COMPONE": {"kind": "C", "desc": "Qué ejercicios forman cada sesión y con qué dosis (N:M). Sustituye a la antigua tabla TAREA.", "cols": [{"k": "CodSesión", "label": "CodSesión", "type": "Texto", "role": "pkfk"}, {"k": "CodEjercicio", "label": "CodEjercicio", "type": "Texto", "role": "pkfk"}, {"k": "Orden", "label": "Orden", "type": "Número", "role": ""}, {"k": "Parte", "label": "Parte", "type": "Texto", "role": ""}, {"k": "Series", "label": "Series", "type": "Número", "role": ""}, {"k": "Repeticiones", "label": "Repeticiones", "type": "Número", "role": ""}, {"k": "DuraciónSerie", "label": "DuraciónSerie (min)", "type": "Número", "role": ""}, {"k": "Descanso", "label": "Descanso (min)", "type": "Número", "role": ""}, {"k": "RPEPrevisto", "label": "RPEPrevisto", "type": "Número", "role": ""}, {"k": "VelocidadEjecución", "label": "VelocidadEjecución", "type": "Texto", "role": ""}]}, "ASISTE": {"kind": "C", "desc": "Carga de cada jugador en cada sesión y su cuestionario de bienestar previo (escalas 1 = muy mal a 5 = muy bien). Sustituye a la antigua tabla BIENESTAR.", "cols": [{"k": "CodSesión", "label": "CodSesión", "type": "Texto", "role": "pkfk"}, {"k": "DNI_Jugador", "label": "DNI_Jugador", "type": "Texto", "role": "pkfk"}, {"k": "Minutos", "label": "Minutos", "type": "Número", "role": ""}, {"k": "RPE", "label": "RPE", "type": "Número", "role": ""}, {"k": "FCMedia", "label": "FCMedia (ppm)", "type": "Número", "role": ""}, {"k": "FCMáx", "label": "FCMáx (ppm)", "type": "Número", "role": ""}, {"k": "DistanciaTotal", "label": "DistanciaTotal (m)", "type": "Número", "role": ""}, {"k": "DistanciaAltaIntensidad", "label": "DistanciaAltaIntensidad (m)", "type": "Número", "role": ""}, {"k": "Sprints", "label": "Sprints", "type": "Número", "role": ""}, {"k": "Aceleraciones", "label": "Aceleraciones", "type": "Número", "role": ""}, {"k": "Deceleraciones", "label": "Deceleraciones", "type": "Número", "role": ""}, {"k": "Observaciones", "label": "Observaciones", "type": "Texto", "role": ""}, {"k": "HorasSueño", "label": "HorasSueño", "type": "Decimal", "role": ""}, {"k": "CalidadSueño", "label": "CalidadSueño", "type": "Número", "role": ""}, {"k": "Fatiga", "label": "Fatiga", "type": "Número", "role": ""}, {"k": "DolorMuscular", "label": "DolorMuscular", "type": "Número", "role": ""}, {"k": "Estrés", "label": "Estrés", "type": "Número", "role": ""}, {"k": "EstadoÁnimo", "label": "EstadoÁnimo", "type": "Número", "role": ""}]}, "EJECUTA": {"kind": "C", "desc": "Carga individual de cada jugador en los ejercicios de fuerza (N:M). La fecha entra en la clave porque el ejercicio se repite durante la temporada.", "cols": [{"k": "DNI_Jugador", "label": "DNI_Jugador", "type": "Texto", "role": "pkfk"}, {"k": "CodEjercicio", "label": "CodEjercicio", "type": "Texto", "role": "pkfk"}, {"k": "Fecha", "label": "Fecha", "type": "Fecha", "role": "pk"}, {"k": "SeriesRealizadas", "label": "SeriesRealizadas", "type": "Número", "role": ""}, {"k": "RepeticionesRealizadas", "label": "RepeticionesRealizadas", "type": "Número", "role": ""}, {"k": "CargaKg", "label": "CargaKg", "type": "Decimal", "role": ""}, {"k": "%1RM", "label": "%1RM", "type": "Número", "role": ""}, {"k": "VelocidadMedia", "label": "VelocidadMedia (m/s)", "type": "Decimal", "role": ""}, {"k": "RPE", "label": "RPE", "type": "Número", "role": ""}]}, "PARTIDO": {"kind": "E", "desc": "Partidos de liga y copa, situados en su semana.", "cols": [{"k": "CodPartido", "label": "CodPartido", "type": "Texto", "role": "pk"}, {"k": "Fecha", "label": "Fecha", "type": "Fecha", "role": ""}, {"k": "Hora", "label": "Hora", "type": "Hora", "role": ""}, {"k": "Rival", "label": "Rival", "type": "Texto", "role": ""}, {"k": "Competición", "label": "Competición", "type": "Texto", "role": ""}, {"k": "Jornada", "label": "Jornada", "type": "Texto", "role": ""}, {"k": "Condición", "label": "Condición", "type": "Texto", "role": ""}, {"k": "Pabellón", "label": "Pabellón", "type": "Texto", "role": ""}, {"k": "GolesFavor", "label": "GolesFavor", "type": "Número", "role": ""}, {"k": "GolesContra", "label": "GolesContra", "type": "Número", "role": ""}, {"k": "FaltasCometidas", "label": "FaltasCometidas", "type": "Número", "role": ""}, {"k": "CodMicrociclo", "label": "CodMicrociclo", "type": "Texto", "role": "fk"}]}, "JUEGA": {"kind": "C", "desc": "Estadísticas de fútbol sala de cada jugador convocado en cada partido.", "cols": [{"k": "CodPartido", "label": "CodPartido", "type": "Texto", "role": "pkfk"}, {"k": "DNI_Jugador", "label": "DNI_Jugador", "type": "Texto", "role": "pkfk"}, {"k": "Titular", "label": "Titular", "type": "Sí/No", "role": ""}, {"k": "MinutosJugados", "label": "MinutosJugados", "type": "Decimal", "role": ""}, {"k": "Rotaciones", "label": "Rotaciones", "type": "Número", "role": ""}, {"k": "Goles", "label": "Goles", "type": "Número", "role": ""}, {"k": "Asistencias", "label": "Asistencias", "type": "Número", "role": ""}, {"k": "TirosAPuerta", "label": "TirosAPuerta", "type": "Número", "role": ""}, {"k": "TirosFuera", "label": "TirosFuera", "type": "Número", "role": ""}, {"k": "Pérdidas", "label": "Pérdidas", "type": "Número", "role": ""}, {"k": "Recuperaciones", "label": "Recuperaciones", "type": "Número", "role": ""}, {"k": "FaltasCometidas", "label": "FaltasCometidas", "type": "Número", "role": ""}, {"k": "TarjetasAmarillas", "label": "TarjetasAmarillas", "type": "Número", "role": ""}, {"k": "TarjetaRoja", "label": "TarjetaRoja", "type": "Sí/No", "role": ""}, {"k": "Paradas", "label": "Paradas", "type": "Número", "role": ""}, {"k": "GolesEncajados", "label": "GolesEncajados", "type": "Número", "role": ""}, {"k": "RPE", "label": "RPE", "type": "Número", "role": ""}, {"k": "DistanciaTotal", "label": "DistanciaTotal (m)", "type": "Número", "role": ""}, {"k": "Sprints", "label": "Sprints", "type": "Número", "role": ""}, {"k": "Valoración", "label": "Valoración", "type": "Número", "role": ""}]}, "TEST": {"kind": "E", "desc": "Pruebas de valoración física.", "cols": [{"k": "CodTest", "label": "CodTest", "type": "Texto", "role": "pk"}, {"k": "Nombre", "label": "Nombre", "type": "Texto", "role": ""}, {"k": "Tipo", "label": "Tipo", "type": "Texto", "role": ""}, {"k": "Unidad", "label": "Unidad", "type": "Texto", "role": ""}, {"k": "Protocolo", "label": "Protocolo", "type": "Texto", "role": ""}]}, "EVALUA": {"kind": "C", "desc": "Resultados de cada jugador en cada test. La fecha entra en la clave porque el test se repite.", "cols": [{"k": "DNI_Jugador", "label": "DNI_Jugador", "type": "Texto", "role": "pkfk"}, {"k": "CodTest", "label": "CodTest", "type": "Texto", "role": "pkfk"}, {"k": "Fecha", "label": "Fecha", "type": "Fecha", "role": "pk"}, {"k": "Resultado", "label": "Resultado", "type": "Decimal", "role": ""}, {"k": "Observaciones", "label": "Observaciones", "type": "Texto", "role": ""}]}, "DIAGNOSTICA": {"kind": "C", "desc": "Lesiones de cada jugador, registradas por un miembro del cuerpo técnico (N:M). Sustituye a la antigua tabla LESIÓN.", "cols": [{"k": "DNI_Jugador", "label": "DNI_Jugador", "type": "Texto", "role": "pkfk"}, {"k": "DNI_CT", "label": "DNI_CT", "type": "Texto", "role": "pkfk"}, {"k": "FechaLesión", "label": "FechaLesión", "type": "Fecha", "role": "pk"}, {"k": "Tipo", "label": "Tipo", "type": "Texto", "role": ""}, {"k": "ZonaCorporal", "label": "ZonaCorporal", "type": "Texto", "role": ""}, {"k": "Gravedad", "label": "Gravedad", "type": "Texto", "role": ""}, {"k": "Mecanismo", "label": "Mecanismo", "type": "Texto", "role": ""}, {"k": "FechaAltaPrevista", "label": "FechaAltaPrevista", "type": "Fecha", "role": ""}, {"k": "FechaAlta", "label": "FechaAlta", "type": "Fecha", "role": ""}, {"k": "Tratamiento", "label": "Tratamiento", "type": "Texto", "role": ""}]}};
+
+const TODAY='2026-11-04';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>parseFloat(String(v).replace(',','.'))||0;
+const iso=d=>{const [a,b,c]=d.split('/');return c+'-'+b+'-'+a};
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIAS=['dom','lun','mar','mié','jue','vie','sáb'];
+const dObj=d=>new Date(iso(d)+'T12:00:00');
+const dShort=d=>{const x=dObj(d);return x.getDate()+' '+MES[x.getMonth()]};
+const dateBox=d=>{const x=dObj(d);return `<div class="date"><b>${x.getDate()}</b><span>${MES[x.getMonth()]}</span></div>`};
+const byKey=(t,k,v)=>DB[t].find(r=>r[k]===v);
+const jug=dni=>byKey('JUGADOR','DNI',dni);
+const ct=dni=>byKey('CUERPO_TECNICO','DNI',dni);
+const jname=dni=>{const j=jug(dni);return j?j.Nombre+' '+j.Apellidos.split(' ')[0]:dni};
+const ses=c=>byKey('SESION','CodSesión',c);
+const ej=c=>byKey('EJERCICIO','CodEjercicio',c);
+const srpe=a=>num(a.RPE)*num(a.Minutos);
+const chips=ts=>`<div class="tables">${ts.map(t=>`<button class="tchip" data-goto-table="${t}" title="Ver la tabla ${t}">${t}</button>`).join('')}</div>`;
+const head=(t,ts,sub)=>`<div class="view-head"><div><h2>${t}</h2>${sub?`<div class="muted">${sub}</div>`:''}</div>${chips(ts)}</div>`;
+const estadoPill=e=>`<span class="pill ${e==='Realizada'?'p-ok':e==='Planificada'?'p-acc':'p-mut'}">${esc(e)}</span>`;
+const dots=(v,max=5)=>{v=num(v);const cls=v>=4?'':v>=3?'mid':'low';return `<span class="dots ${cls}" title="${v} de ${max}">${Array.from({length:max},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span>`};
+
+let S={role:'jugador',user:null,view:'inicio',sel:{},extraWell:[]};
+try{const s=JSON.parse(localStorage.getItem('afs-well')||'[]');if(Array.isArray(s))S.extraWell=s}catch(e){}
+const isCT=()=>S.role==='ct';
+const myAsiste=()=>DB.ASISTE.filter(a=>isCT()||a.DNI_Jugador===S.user);
+
+/* ---------- Login ---------- */
+function renderProfiles(){
+  const list=S.role==='jugador'?DB.JUGADOR.map(j=>({id:j.DNI,a:j.Dorsal,t:j.Nombre+' '+j.Apellidos,s:j.Posición})):
+    DB.CUERPO_TECNICO.map(c=>({id:c.DNI,a:c.Nombre[0],t:c.Nombre+' '+c.Apellidos,s:c.Cargo}));
+  $('#profiles').innerHTML=list.map(p=>`<button class="profile" data-id="${p.id}"><span class="dorsal">${esc(p.a)}</span><span><b>${esc(p.t)}</b><br><small style="opacity:.75">${esc(p.s)}</small></span></button>`).join('');
+}
+$('#r-jug').onclick=()=>{S.role='jugador';$('#r-jug').setAttribute('aria-pressed','true');$('#r-ct').setAttribute('aria-pressed','false');renderProfiles()};
+$('#r-ct').onclick=()=>{S.role='ct';$('#r-ct').setAttribute('aria-pressed','true');$('#r-jug').setAttribute('aria-pressed','false');renderProfiles()};
+$('#profiles').onclick=e=>{const b=e.target.closest('.profile');if(!b)return;S.user=b.dataset.id;enter()};
+$('#logout').onclick=()=>{$('#app').hidden=true;$('#login').hidden=false;S.user=null};
+
+const VIEWS=[['inicio','Hoy'],['plan','Planificación'],['sesiones','Sesiones'],['cargas','Cargas'],['partidos','Partidos'],['tests','Tests'],['salud','Salud'],['equipo','Equipo'],['tablas','Tablas']];
+function enter(){
+  $('#login').hidden=true;$('#app').hidden=false;
+  const eq=DB.EQUIPO[0];$('#team-sub').textContent=eq.Nombre+' · '+eq.División;
+  if(isCT()){const c=ct(S.user);$('#who-name').textContent=c.Nombre+' '+c.Apellidos;$('#who-role').textContent=c.Cargo}
+  else{const j=jug(S.user);$('#who-name').textContent=j.Nombre+' '+j.Apellidos;$('#who-role').textContent='#'+j.Dorsal+' · '+j.Posición}
+  S.sel={};go(location.hash.slice(1)||'inicio');
+}
+function go(v){
+  if(!VIEWS.some(x=>x[0]===v))v='inicio';S.view=v;
+  $('#tabs').innerHTML=VIEWS.map(([k,l])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${l}</a>`).join('');
+  $('#view').innerHTML=R[v]();window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>{if(S.user)go(location.hash.slice(1))});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-goto-table]');if(t){S.sel.table=t.dataset.gotoTable;location.hash='tablas';if(S.view==='tablas')go('tablas');return}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const [k,v]=a.dataset.act.split(':');S.sel[k]=v;go(S.view);
+});
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}
+
+/* ---------- Charts ---------- */
+function bars(items,{unit='',w=560,h=190,hl=-1}={}){
+  if(!items.length)return '<p class="muted">Sin datos todavía.</p>';
+  const max=Math.max(...items.map(i=>i.v))*1.15||1,pl=36,pb=30,pt=14,bw=(w-pl-10)/items.length;
+  const ticks=[0,.5,1].map(f=>Math.round(max*f/1.15));
+  let s=`<svg class="chart" viewBox="0 0 ${w} ${h}" role="img">`;
+  ticks.forEach(t=>{const y=h-pb-(t/max)*(h-pb-pt);s+=`<line class="grid" x1="${pl}" x2="${w-6}" y1="${y}" y2="${y}"/><text x="${pl-6}" y="${y+4}" text-anchor="end">${t}</text>`});
+  items.forEach((it,i)=>{const bh=(it.v/max)*(h-pb-pt),x=pl+i*bw+bw*.18,y=h-pb-bh;
+    s+=`<rect class="bar ${i===hl||it.hl?'hl':''}" x="${x}" y="${y}" width="${bw*.64}" height="${bh}" rx="3"/><text class="vl" x="${x+bw*.32}" y="${y-4}" text-anchor="middle">${it.v}${unit}</text><text x="${x+bw*.32}" y="${h-10}" text-anchor="middle">${esc(it.l)}</text>`});
+  return s+'</svg>';
+}
+function tableHTML(rows,cols){
+  return `<div class="tbl"><table><thead><tr>${cols.map(c=>`<th class="${c.n?'n':''} ${c.pk?'pk':''}">${c.h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}">${c.f?c.f(r):esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- Views ---------- */
+const R={};
+R.inicio=()=>{
+  const next=DB.SESION.filter(s=>s.Estado==='Planificada').sort((a,b)=>iso(a.Fecha).localeCompare(iso(b.Fecha)))[0];
+  const tareas=DB.COMPONE.filter(c=>c.CodSesión===next.CodSesión);
+  const lastM=DB.PARTIDO.slice().sort((a,b)=>iso(b.Fecha).localeCompare(iso(a.Fecha)))[0];
+  const mic=byKey('MICROCICLO','CodMicrociclo',next.CodMicrociclo);
+  const weekSes=DB.SESION.filter(s=>s.CodMicrociclo===mic.CodMicrociclo);
+  const weekA=DB.ASISTE.filter(a=>weekSes.some(s=>s.CodSesión===a.CodSesión)&&(isCT()||a.DNI_Jugador===S.user));
+  const carga=weekA.reduce((t,a)=>t+srpe(a),0);
+  const nm=isCT()?ct(S.user).Nombre:jug(S.user).Nombre;
+  let side='';
+  if(isCT()){
+    const activas=DB.DIAGNOSTICA.filter(d=>iso(d.FechaAlta)>TODAY);
+    const ult=DB.ASISTE.filter(a=>a.CodSesión==='S1402');
+    side=`<div class="card"><div class="eyebrow">Estado de la plantilla</div><h3>Disponibilidad</h3>
+      <div class="stats"><div class="stat"><div class="v">${DB.JUGADOR.length-activas.length}/${DB.JUGADOR.length}</div><div class="l">disponibles</div></div><div class="stat"><div class="v">${activas.length}</div><div class="l">lesionados</div></div></div>
+      <p class="note">Fatiga en la última sesión (1 = mucha, 5 = nada):</p>
+      <ul class="list">${ult.map(a=>`<li class="row"><span class="grow t">${esc(jname(a.DNI_Jugador))}</span>${dots(a.Fatiga)}</li>`).join('')}</ul></div>`;
+  }else{
+    const done=S.extraWell.some(w=>w.CodSesión===next.CodSesión&&w.DNI_Jugador===S.user);
+    side=`<div class="card"><div class="eyebrow">Antes de entrenar</div><h3>Cuestionario de bienestar ${done?'<span class="pill p-ok">Enviado</span>':'<span class="pill p-warn">Pendiente</span>'}</h3>
+      <p class="muted" style="margin:0 0 10px">Rellénalo antes de la sesión del ${dShort(next.Fecha)}. Va a la tabla ASISTE.</p>
+      <a class="btn" href="#salud" style="text-decoration:none;display:inline-block">${done?'Ver mis respuestas':'Rellenar ahora'}</a></div>`;
+  }
+  return head('Hola, '+esc(nm),['SESION','COMPONE','EJERCICIO','PARTIDO','ASISTE','MICROCICLO'],'Miércoles 4 de noviembre · Semana '+mic.NºSemana+' ('+mic.Tipo.toLowerCase()+')')+
+  `<div class="grid">
+    <div class="card hero"><div class="eyebrow">Próxima sesión</div>
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px"><div><div class="big" style="white-space:nowrap">${DIAS[dObj(next.Fecha).getDay()]} ${dObj(next.Fecha).getDate()}</div></div><div><b>${esc(next.Tipo)}</b><br><span class="muted">${esc(next.Hora)} · ${esc(next.Duración)} min · ${esc(next.Lugar)}</span></div></div>
+      <p style="margin:0 0 10px">${esc(next.Objetivo)}</p>
+      <ul class="list">${tareas.map(t=>{const e=ej(t.CodEjercicio);return `<li class="row" style="background:rgba(255,255,255,.1)"><span class="grow"><span class="t">${esc(e.Nombre)}</span><br><span class="s" style="color:inherit;opacity:.75">${t.Series} × ${t.Repeticiones} · ${t.DuraciónSerie} min · descanso ${t.Descanso} min</span></span><span class="pill p-acc">RPE ${t.RPEPrevisto}</span></li>`}).join('')}</ul>
+      <p style="margin:12px 0 0"><a href="#sesiones" data-act="ses:${next.CodSesión}" style="color:#ffd2b3;font-weight:700">Ver la sesión completa</a></p></div>
+    <div class="card"><div class="eyebrow">Esta semana · ${isCT()?'toda la plantilla':'tú'}</div><h3>Carga acumulada</h3>
+      <div class="stats"><div class="stat"><div class="v">${carga}</div><div class="l">UA (RPE × min)</div></div><div class="stat"><div class="v">${mic.CargaPlanificada}</div><div class="l">UA planificadas ${isCT()?'por jugador':''}</div></div><div class="stat"><div class="v">${weekSes.filter(s=>s.Estado==='Realizada').length}/${weekSes.length}</div><div class="l">sesiones hechas</div></div></div>
+      <p class="note">${esc(mic.Objetivo)}</p></div>
+    <div class="card"><div class="eyebrow">Último partido · ${esc(lastM.Competición)} ${esc(lastM.Jornada)}</div><h3>${esc(lastM.Condición==='Local'?'Atlántico FS – '+lastM.Rival:lastM.Rival+' – Atlántico FS')}</h3>
+      <div class="big">${lastM.Condición==='Local'?lastM.GolesFavor+' – '+lastM.GolesContra:lastM.GolesContra+' – '+lastM.GolesFavor}</div>
+      <p class="muted">${dShort(lastM.Fecha)} · ${esc(lastM.Pabellón)}</p>
+      ${(()=>{const mine=DB.JUEGA.find(j=>j.CodPartido===lastM.CodPartido&&j.DNI_Jugador===S.user);return mine?`<div class="stats"><div class="stat"><div class="v">${mine.Goles}</div><div class="l">goles</div></div><div class="stat"><div class="v">${mine.MinutosJugados}</div><div class="l">minutos</div></div><div class="stat"><div class="v">${mine.Valoración}</div><div class="l">valoración</div></div></div>`:''})()}
+      <p style="margin:10px 0 0"><a href="#partidos" data-act="par:${lastM.CodPartido}" style="color:var(--accent);font-weight:700">Ver estadísticas</a></p></div>
+    ${side}
+  </div>`;
+};
+
+R.plan=()=>{
+  const mac=DB.MACROCICLO.find(m=>m.CodEquipo==='EQ01');
+  const t0=+new Date(iso(mac.FechaInicio)),t1=+new Date(iso(mac.FechaFin)),pct=d=>Math.max(0,Math.min(100,(+new Date(d)-t0)/(t1-t0)*100));
+  const mesos=DB.MESOCICLO.filter(m=>m.CodMacrociclo===mac.CodMacrociclo);
+  const meSel=S.sel.meso||'ME02';const me=mesos.find(m=>m.CodMesociclo===meSel)||mesos[0];
+  const mics=DB.MICROCICLO.filter(m=>m.CodMesociclo===me.CodMesociclo);
+  return head('Planificación',['MACROCICLO','MESOCICLO','MICROCICLO','SESION','PARTIDO'],esc(mac.Nombre)+' · '+esc(mac.ModeloPeriodización))+
+  `<div class="card"><div class="eyebrow">Macrociclo · ${dShort(mac.FechaInicio)} – ${dShort(mac.FechaFin)}</div><h3>${esc(mac.ObjetivoGeneral)}</h3>
+    <div class="timeline">${mesos.map(m=>{const a=pct(iso(m.FechaInicio)),b=pct(iso(m.FechaFin));return `<button class="seg ${m.Tipo}" style="left:${a}%;width:${b-a}%;border:0;cursor:pointer" data-act="meso:${m.CodMesociclo}" title="${esc(m.Nombre)}">${esc(m.Nombre)}</button>`}).join('')}<div class="today" style="left:${pct(TODAY)}%" title="Hoy"></div></div>
+    <div class="axis"><span>ago</span><span>oct</span><span>dic</span><span>feb</span><span>abr</span><span>may</span></div>
+    <p class="note">La línea naranja marca hoy. Toca un mesociclo para ver sus semanas. Lo que queda sin color aún no está planificado.</p></div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><div class="eyebrow">Mesociclo · ${esc(me.Tipo)}</div><h3>${esc(me.Nombre)}</h3>
+      <dl class="kv"><dt>Fechas</dt><dd>${dShort(me.FechaInicio)} – ${dShort(me.FechaFin)}</dd><dt>Objetivo</dt><dd>${esc(me.Objetivo)}</dd></dl></div>
+    <div class="card" style="grid-column:1/-1"><div class="eyebrow">Microciclos (semanas)</div><h3>Semanas de ${esc(me.Nombre)}</h3>
+      ${mics.length?`<ul class="list">${mics.map(mc=>{const ss=DB.SESION.filter(s=>s.CodMicrociclo===mc.CodMicrociclo),pp=DB.PARTIDO.filter(p=>p.CodMicrociclo===mc.CodMicrociclo);
+        const real=DB.ASISTE.filter(a=>ss.some(s=>s.CodSesión===a.CodSesión));const media=real.length?Math.round(real.reduce((t,a)=>t+srpe(a),0)/new Set(real.map(a=>a.DNI_Jugador)).size):0;
+        return `<li class="row" style="flex-wrap:wrap"><div class="date"><b>S${mc.NºSemana}</b><span>${dShort(mc.FechaInicio).split(' ')[1]}</span></div><div class="grow"><span class="t">${dShort(mc.FechaInicio)} – ${dShort(mc.FechaFin)} <span class="pill ${mc.Tipo==='Carga'?'p-warn':'p-mut'}">${esc(mc.Tipo)}</span></span><br><span class="s">${esc(mc.Objetivo)}</span><br><span class="s">${ss.length} sesiones · ${pp.length} partidos${pp.length?' ('+pp.map(p=>esc(p.Rival)).join(', ')+')':''} · plan ${mc.CargaPlanificada} UA${media?' · real '+media+' UA/jugador':''}</span></div>${ss.map(s=>`<a class="pill ${s.Estado==='Realizada'?'p-ok':'p-acc'}" href="#sesiones" data-act="ses:${s.CodSesión}" style="text-decoration:none">${DIAS[dObj(s.Fecha).getDay()]} ${dObj(s.Fecha).getDate()}</a>`).join(' ')}</li>`}).join('')}</ul>`:'<p class="muted">Este mesociclo todavía no tiene semanas cargadas en los datos de ejemplo.</p>'}
+    </div></div>`;
+};
+
+R.sesiones=()=>{
+  const list=DB.SESION.slice().sort((a,b)=>iso(b.Fecha).localeCompare(iso(a.Fecha)));
+  const s=ses(S.sel.ses)||list.find(x=>x.Estado==='Planificada')||list[0];
+  const tareas=DB.COMPONE.filter(c=>c.CodSesión===s.CodSesión).sort((a,b)=>a.Orden-b.Orden);
+  const asis=DB.ASISTE.filter(a=>a.CodSesión===s.CodSesión&&(isCT()||a.DNI_Jugador===S.user));
+  const exe=DB.EJECUTA.filter(x=>x.Fecha===s.Fecha&&tareas.some(t=>t.CodEjercicio===x.CodEjercicio)&&(isCT()||x.DNI_Jugador===S.user));
+  const resp=ct(s.DNI_CT);
+  return head('Sesiones',['SESION','COMPONE','EJERCICIO','ASISTE','EJECUTA','CUERPO_TECNICO'],'Las que vienen y las que ya hiciste')+
+  `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card"><h3>Calendario</h3><ul class="list">${list.map(x=>`<li><button class="row btnrow ${x.CodSesión===s.CodSesión?'sel':''}" data-act="ses:${x.CodSesión}">${dateBox(x.Fecha)}<span class="grow"><span class="t">${esc(x.Tipo)}</span><br><span class="s">${esc(x.Objetivo)}</span></span>${estadoPill(x.Estado)}</button></li>`).join('')}</ul></div>
+    <div class="card" style="min-width:0"><div class="eyebrow">${esc(s.CodSesión)} · ${DIAS[dObj(s.Fecha).getDay()]} ${dShort(s.Fecha)} · ${esc(s.Hora)}</div><h3>${esc(s.Tipo)} ${estadoPill(s.Estado)}</h3>
+      <dl class="kv"><dt>Objetivo</dt><dd>${esc(s.Objetivo)}</dd><dt>Duración</dt><dd>${esc(s.Duración)} min · ${esc(s.Lugar)}</dd><dt>RPE previsto</dt><dd>${esc(s.RPEPrevisto)} / 10</dd><dt>Planifica</dt><dd>${esc(resp.Nombre+' '+resp.Apellidos)} (${esc(resp.Cargo)})</dd></dl>
+      <h3 style="margin-top:16px;font-size:1.05rem">Tareas</h3>
+      <ul class="list">${tareas.map(t=>{const e=ej(t.CodEjercicio);return `<li class="row"><span class="dorsal" style="width:30px;height:30px;font-size:1rem">${t.Orden}</span><span class="grow"><span class="t">${esc(e.Nombre)}</span> <span class="pill p-mut">${esc(e.Contenido)}</span><br><span class="s">${esc(t.Parte)} · ${t.Series} series × ${t.Repeticiones} · ${t.DuraciónSerie} min · descanso ${t.Descanso} min · ${esc(t.VelocidadEjecución)}</span><br><span class="s">${esc(e.Descripción)} · Material: ${esc(e.Material)} · <span class="mono">${esc(e.Ejemplo)}</span></span></span><span class="pill p-acc">RPE ${t.RPEPrevisto}</span></li>`}).join('')}</ul>
+      ${s.Estado==='Realizada'?`<h3 style="margin-top:16px;font-size:1.05rem">${isCT()?'Carga de cada jugador':'Tu carga'}</h3>
+        ${asis.length?tableHTML(asis,[{h:'Jugador',f:a=>esc(jname(a.DNI_Jugador))},{h:'Min',k:'Minutos',n:1},{h:'RPE',k:'RPE',n:1},{h:'sRPE (UA)',f:a=>srpe(a),n:1},{h:'FC media',k:'FCMedia',n:1},{h:'FC máx',k:'FCMáx',n:1},{h:'Dist. (m)',k:'DistanciaTotal',n:1},{h:'Alta int. (m)',k:'DistanciaAltaIntensidad',n:1},{h:'Sprints',k:'Sprints',n:1},{h:'Acel.',k:'Aceleraciones',n:1},{h:'Decel.',k:'Deceleraciones',n:1},{h:'Notas',k:'Observaciones'}]):'<p class="muted">No hay registro de asistencia para ti en esta sesión.</p>'}
+        ${exe.length?`<h3 style="margin-top:16px;font-size:1.05rem">Fuerza ejecutada</h3>`+tableHTML(exe,[{h:'Jugador',f:x=>esc(jname(x.DNI_Jugador))},{h:'Ejercicio',f:x=>esc(ej(x.CodEjercicio).Nombre)},{h:'Series',k:'SeriesRealizadas',n:1},{h:'Reps',k:'RepeticionesRealizadas',n:1},{h:'Kg',k:'CargaKg',n:1},{h:'%1RM',k:'%1RM',n:1},{h:'m/s',k:'VelocidadMedia',n:1},{h:'RPE',k:'RPE',n:1}]):''}`:
+        `<p class="note">Cuando se haga la sesión aparecerán aquí la carga (ASISTE) y la fuerza ejecutada (EJECUTA).</p>`}
+    </div></div>`;
+};
+
+R.cargas=()=>{
+  const who=isCT()?(S.sel.jug||DB.JUGADOR[1].DNI):S.user;
+  const rows=DB.ASISTE.filter(a=>a.DNI_Jugador===who).sort((a,b)=>iso(ses(a.CodSesión).Fecha).localeCompare(iso(ses(b.CodSesión).Fecha)));
+  const exe=DB.EJECUTA.filter(x=>x.DNI_Jugador===who).sort((a,b)=>iso(a.Fecha).localeCompare(iso(b.Fecha)));
+  const team=DB.JUGADOR.map(j=>({l:'#'+j.Dorsal,v:DB.ASISTE.filter(a=>a.DNI_Jugador===j.DNI).reduce((t,a)=>t+srpe(a),0),hl:j.DNI===who}));
+  return head('Cargas',['ASISTE','EJECUTA','EJERCICIO','SESION'],isCT()?'Elige un jugador para ver su detalle':'Lo que te ha costado cada entrenamiento')+
+  (isCT()?`<div class="seltool">${DB.JUGADOR.map(j=>`<button data-act="jug:${j.DNI}" aria-pressed="${j.DNI===who}">#${j.Dorsal} ${esc(j.Nombre)}</button>`).join('')}</div>`:'')+
+  `<div class="grid">
+    <div class="card"><div class="eyebrow">Carga interna por sesión · ${esc(jname(who))}</div><h3>sRPE = RPE × minutos</h3>
+      ${bars(rows.map(a=>({l:dShort(ses(a.CodSesión).Fecha),v:srpe(a)})),{unit:''})}<p class="note">En unidades arbitrarias (UA). La app lo calcula a partir de ASISTE, no se guarda.</p></div>
+    ${isCT()?`<div class="card"><div class="eyebrow">Semana 14 · plantilla</div><h3>Comparativa de carga</h3>${bars(team)}<p class="note">En naranja, el jugador seleccionado.</p></div>`:''}
+    <div class="card" style="grid-column:1/-1"><h3>Carga externa y fisiológica</h3>
+      ${rows.length?tableHTML(rows,[{h:'Fecha',f:a=>dShort(ses(a.CodSesión).Fecha)},{h:'Sesión',f:a=>esc(ses(a.CodSesión).Tipo)},{h:'Min',k:'Minutos',n:1},{h:'RPE',k:'RPE',n:1},{h:'sRPE',f:srpe,n:1},{h:'FC media',k:'FCMedia',n:1},{h:'FC máx',k:'FCMáx',n:1},{h:'Distancia (m)',k:'DistanciaTotal',n:1},{h:'>18 km/h (m)',k:'DistanciaAltaIntensidad',n:1},{h:'Sprints',k:'Sprints',n:1},{h:'Acel.',k:'Aceleraciones',n:1},{h:'Decel.',k:'Deceleraciones',n:1}]):'<p class="muted">Sin sesiones registradas.</p>'}</div>
+    <div class="card" style="grid-column:1/-1"><h3>Fuerza individualizada</h3>
+      ${exe.length?tableHTML(exe,[{h:'Fecha',f:x=>dShort(x.Fecha)},{h:'Ejercicio',f:x=>esc(ej(x.CodEjercicio).Nombre)},{h:'Series',k:'SeriesRealizadas',n:1},{h:'Reps',k:'RepeticionesRealizadas',n:1},{h:'Kg',k:'CargaKg',n:1},{h:'%1RM',k:'%1RM',n:1},{h:'Vel. media (m/s)',k:'VelocidadMedia',n:1},{h:'RPE',k:'RPE',n:1}])+`<p class="note">Los kilos salen del %1RM aplicado al último test de 1RM (tabla EVALÚA).</p>`:'<p class="muted">Este jugador no tiene ejercicios de fuerza registrados.</p>'}</div>
+  </div>`;
+};
+
+R.partidos=()=>{
+  const list=DB.PARTIDO.slice().sort((a,b)=>iso(b.Fecha).localeCompare(iso(a.Fecha)));
+  const p=byKey('PARTIDO','CodPartido',S.sel.par)||list[0];
+  const st=DB.JUEGA.filter(j=>j.CodPartido===p.CodPartido&&(isCT()||j.DNI_Jugador===S.user));
+  const res=num(p.GolesFavor)>num(p.GolesContra)?['Victoria','p-ok']:num(p.GolesFavor)<num(p.GolesContra)?['Derrota','p-bad']:['Empate','p-warn'];
+  const tot=DB.JUGADOR.filter(j=>isCT()||j.DNI===S.user).map(j=>{const r=DB.JUEGA.filter(x=>x.DNI_Jugador===j.DNI);return {j,pj:r.length,min:r.reduce((t,x)=>t+num(x.MinutosJugados),0).toFixed(1).replace('.',','),g:r.reduce((t,x)=>t+num(x.Goles),0),a:r.reduce((t,x)=>t+num(x.Asistencias),0),par:r.reduce((t,x)=>t+num(x.Paradas),0),val:r.length?(r.reduce((t,x)=>t+num(x.Valoración),0)/r.length).toFixed(1).replace('.',','):'–'}});
+  return head('Partidos',['PARTIDO','JUEGA','MICROCICLO'],'Resultados y estadísticas de fútbol sala')+
+  `<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+    <div class="card"><h3>Resultados</h3><ul class="list">${list.map(x=>`<li><button class="row btnrow ${x.CodPartido===p.CodPartido?'sel':''}" data-act="par:${x.CodPartido}">${dateBox(x.Fecha)}<span class="grow"><span class="t">${x.Condición==='Local'?'vs':'en'} ${esc(x.Rival)}</span><br><span class="s">${esc(x.Competición)} · ${esc(x.Jornada)}</span></span><span class="big" style="font-size:1.5rem">${x.GolesFavor}–${x.GolesContra}</span></button></li>`).join('')}</ul></div>
+    <div class="card hero"><div class="eyebrow">${esc(p.Competición)} · ${esc(p.Jornada)} · ${dShort(p.Fecha)} ${esc(p.Hora)}</div><h3>${esc(p.Condición==='Local'?'Atlántico FS vs '+p.Rival:p.Rival+' vs Atlántico FS')}</h3>
+      <div style="display:flex;align-items:center;gap:14px"><div class="big">${p.GolesFavor} – ${p.GolesContra}</div><span class="pill ${res[1]}">${res[0]}</span></div>
+      <dl class="kv" style="margin-top:10px"><dt>Pabellón</dt><dd>${esc(p.Pabellón)}</dd><dt>Faltas del equipo</dt><dd>${esc(p.FaltasCometidas)} ${num(p.FaltasCometidas)>=5?'(a partir de la 6.ª, doble penalti)':''}</dd></dl></div>
+    <div class="card" style="grid-column:1/-1"><h3>${isCT()?'Estadísticas por jugador':'Tus estadísticas'}</h3>
+      ${st.length?tableHTML(st,[{h:'Jugador',f:x=>esc(jname(x.DNI_Jugador))},{h:'Titular',k:'Titular'},{h:'Min',k:'MinutosJugados',n:1},{h:'Rot.',k:'Rotaciones',n:1},{h:'Goles',k:'Goles',n:1},{h:'Asist.',k:'Asistencias',n:1},{h:'Tiros puerta',k:'TirosAPuerta',n:1},{h:'Tiros fuera',k:'TirosFuera',n:1},{h:'Pérd.',k:'Pérdidas',n:1},{h:'Recup.',k:'Recuperaciones',n:1},{h:'Faltas',k:'FaltasCometidas',n:1},{h:'TA',k:'TarjetasAmarillas',n:1},{h:'TR',k:'TarjetaRoja'},{h:'Paradas',k:'Paradas',n:1},{h:'GE',k:'GolesEncajados',n:1},{h:'RPE',k:'RPE',n:1},{h:'Dist. (m)',k:'DistanciaTotal',n:1},{h:'Sprints',k:'Sprints',n:1},{h:'Val.',k:'Valoración',n:1}]):'<p class="muted">No hay estadísticas tuyas en este partido. En los datos de ejemplo solo la jornada 7 tiene estadísticas.</p>'}</div>
+    <div class="card" style="grid-column:1/-1"><h3>Acumulado de temporada</h3>
+      ${tableHTML(tot,[{h:'Jugador',f:x=>'#'+x.j.Dorsal+' '+esc(x.j.Nombre+' '+x.j.Apellidos)},{h:'Posición',f:x=>esc(x.j.Posición)},{h:'PJ',k:'pj',n:1},{h:'Minutos',k:'min',n:1},{h:'Goles',k:'g',n:1},{h:'Asist.',k:'a',n:1},{h:'Paradas',k:'par',n:1},{h:'Valoración media',k:'val',n:1}])}<p class="note">Calculado por la app sumando las filas de JUEGA.</p></div>
+  </div>`;
+};
+
+R.tests=()=>{
+  const who=isCT()?(S.sel.tj||'ALL'):S.user;
+  const ev=DB.EVALUA.filter(e=>who==='ALL'||e.DNI_Jugador===who).sort((a,b)=>iso(a.Fecha).localeCompare(iso(b.Fecha)));
+  const tst=c=>byKey('TEST','CodTest',c);
+  const rm=DB.EVALUA.filter(e=>e.CodTest==='TS03'&&(who==='ALL'||e.DNI_Jugador===who));
+  return head('Tests físicos',['TEST','EVALUA'],'Valoraciones y su evolución')+
+  (isCT()?`<div class="seltool"><button data-act="tj:ALL" aria-pressed="${who==='ALL'}">Todos</button>${DB.JUGADOR.map(j=>`<button data-act="tj:${j.DNI}" aria-pressed="${j.DNI===who}">#${j.Dorsal} ${esc(j.Nombre)}</button>`).join('')}</div>`:'')+
+  `<div class="grid">
+    <div class="card"><h3>Batería de tests</h3><ul class="list">${DB.TEST.map(t=>`<li class="row"><span class="grow"><span class="t">${esc(t.Nombre)}</span> <span class="pill p-mut">${esc(t.Tipo)}</span><br><span class="s">${esc(t.Protocolo)}</span></span><span class="mono">${esc(t.Unidad)}</span></li>`).join('')}</ul></div>
+    <div class="card"><div class="eyebrow">1RM sentadilla</div><h3>Fuerza máxima</h3>${bars(rm.map(e=>({l:jname(e.DNI_Jugador).split(' ')[0],v:num(e.Resultado)})),{unit:' kg'})}</div>
+    <div class="card" style="grid-column:1/-1"><h3>Resultados</h3>
+      ${ev.length?tableHTML(ev,[{h:'Fecha',f:e=>dShort(e.Fecha)},{h:'Jugador',f:e=>esc(jname(e.DNI_Jugador))},{h:'Test',f:e=>esc(tst(e.CodTest).Nombre)},{h:'Resultado',f:e=>esc(e.Resultado)+' '+esc(tst(e.CodTest).Unidad),n:1},{h:'Evolución',f:e=>{const prev=DB.EVALUA.filter(x=>x.DNI_Jugador===e.DNI_Jugador&&x.CodTest===e.CodTest&&iso(x.Fecha)<iso(e.Fecha)).pop();if(!prev)return '<span class="muted">primera</span>';const d=(num(e.Resultado)-num(prev.Resultado)).toFixed(1).replace('.',',');return `<span class="pill ${num(d)>=0?'p-ok':'p-bad'}">${num(d)>=0?'+':''}${d}</span>`}},{h:'Observaciones',k:'Observaciones'}]):'<p class="muted">Sin tests registrados.</p>'}</div>
+  </div>`;
+};
+
+R.salud=()=>{
+  const nxt=DB.SESION.find(s=>s.Estado==='Planificada');
+  const les=DB.DIAGNOSTICA.filter(d=>isCT()||d.DNI_Jugador===S.user).sort((a,b)=>iso(b.FechaLesión).localeCompare(iso(a.FechaLesión)));
+  const days=d=>Math.round((dObj(d.FechaAlta)-dObj(d.FechaLesión))/864e5);
+  const W=[['CalidadSueño','Calidad del sueño'],['Fatiga','Fatiga'],['DolorMuscular','Dolor muscular'],['Estrés','Estrés'],['EstadoÁnimo','Estado de ánimo']];
+  const well=DB.ASISTE.concat(S.extraWell).filter(a=>isCT()||a.DNI_Jugador===S.user);
+  const mine=S.extraWell.find(w=>w.CodSesión===nxt.CodSesión&&w.DNI_Jugador===S.user);
+  const form=isCT()?'':`<div class="card"><div class="eyebrow">Antes de la sesión del ${dShort(nxt.Fecha)}</div><h3>Cuestionario de bienestar</h3>
+    <form class="well" id="wellform"><p class="muted" style="margin:0">1 = muy mal · 5 = muy bien. Para la fatiga, el dolor y el estrés, 5 significa que no tienes nada.</p>
+    <div class="scale"><label for="w-h">Horas de sueño</label><input id="w-h" type="number" min="0" max="14" step="0.5" value="${mine?num(mine.HorasSueño):8}" style="position:static;opacity:1;pointer-events:auto;width:90px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface)"></div>
+    ${W.map(([k,l])=>`<div class="scale"><span>${l}</span><div class="opts">${[1,2,3,4,5].map(v=>`<input type="radio" name="${k}" id="w-${k}-${v}" value="${v}" ${(mine?num(mine[k]):4)===v?'checked':''}><label class="o" for="w-${k}-${v}">${v}</label>`).join('')}</div></div>`).join('')}
+    <button class="btn" type="submit">${mine?'Actualizar respuestas':'Enviar al cuerpo técnico'}</button></form></div>`;
+  setTimeout(()=>{const f=$('#wellform');if(f)f.onsubmit=e=>{e.preventDefault();const fd=new FormData(f);
+    const row={CodSesión:nxt.CodSesión,DNI_Jugador:S.user,HorasSueño:String($('#w-h').value).replace('.',',')};W.forEach(([k])=>row[k]=fd.get(k));
+    S.extraWell=S.extraWell.filter(w=>!(w.CodSesión===nxt.CodSesión&&w.DNI_Jugador===S.user)).concat([row]);
+    try{localStorage.setItem('afs-well',JSON.stringify(S.extraWell))}catch(err){}
+    toast('Cuestionario guardado en este dispositivo');go('salud')}},0);
+  return head('Salud',['DIAGNOSTICA','ASISTE','CUERPO_TECNICO'],'Lesiones y bienestar diario')+
+  `<div class="grid">${form}
+    <div class="card" style="grid-column:${isCT()?'1/-1':'auto'}"><h3>Bienestar ${isCT()?'de la plantilla':'reciente'}</h3>
+      ${tableHTML(well,[{h:'Sesión',f:a=>dShort(ses(a.CodSesión).Fecha)},{h:'Jugador',f:a=>esc(jname(a.DNI_Jugador))},{h:'Sueño (h)',k:'HorasSueño',n:1},...W.map(([k,l])=>({h:l,f:a=>dots(a[k])}))])}
+      <p class="note">Los respuestas nuevas se guardan solo en este navegador mientras la app es una demo.</p></div>
+    <div class="card" style="grid-column:1/-1"><h3>Historial de lesiones</h3>
+      ${les.length?`<ul class="list">${les.map(d=>{const act=iso(d.FechaAlta)>TODAY,c=ct(d.DNI_CT);return `<li class="row" style="flex-wrap:wrap">${dateBox(d.FechaLesión)}<span class="grow"><span class="t">${esc(d.Tipo)} · ${esc(d.ZonaCorporal)}</span> <span class="pill ${d.Gravedad==='Leve'?'p-warn':'p-bad'}">${esc(d.Gravedad)}</span> <span class="pill ${act?'p-bad':'p-ok'}">${act?'De baja':'Alta'}</span><br><span class="s">${esc(jname(d.DNI_Jugador))} · ${esc(d.Mecanismo)} · ${days(d)} días de baja (prevista ${dShort(d.FechaAltaPrevista)}, alta ${dShort(d.FechaAlta)})</span><br><span class="s">Tratamiento: ${esc(d.Tratamiento)} · Diagnostica: ${esc(c.Nombre+' '+c.Apellidos)}</span></span></li>`}).join('')}</ul>`:'<p class="muted">No tienes lesiones registradas esta temporada.</p>'}
+      <p class="note">Los días de baja se calculan con las fechas; no se guardan en la base de datos.</p></div>
+  </div>`;
+};
+
+R.equipo=()=>{
+  const eq=DB.EQUIPO;
+  return head('Equipo',['EQUIPO','JUGADOR','CUERPO_TECNICO','DIRIGE'],'Plantilla y staff del club')+
+  `<div class="grid">
+    ${eq.map(e=>`<div class="card ${e.CodEquipo==='EQ01'?'hero':''}"><div class="eyebrow">${esc(e.Club)}</div><h3>${esc(e.Nombre)}</h3><dl class="kv"><dt>Categoría</dt><dd>${esc(e.Categoría)} ${esc(e.Género.toLowerCase())}</dd><dt>División</dt><dd>${esc(e.División)}</dd><dt>Jugadores</dt><dd>${DB.JUGADOR.filter(j=>j.CodEquipo===e.CodEquipo).length}</dd><dt>Staff</dt><dd>${DB.DIRIGE.filter(d=>d.CodEquipo===e.CodEquipo).map(d=>esc(ct(d.DNI_CT).Nombre)).join(', ')}</dd></dl></div>`).join('')}
+    <div class="card" style="grid-column:1/-1"><h3>Plantilla · Sénior A</h3>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">${DB.JUGADOR.map(j=>{const age=Math.floor((new Date(TODAY)-new Date(iso(j.FechaNacimiento)))/31557600000);return `<div class="row" style="align-items:flex-start"><span class="dorsal">${j.Dorsal}</span><span class="grow"><span class="t">${esc(j.Nombre+' '+j.Apellidos)}</span><br><span class="s">${esc(j.Posición)} · ${age} años · ${j.Altura} cm · ${j.Peso} kg · ${esc(j.PiernaDominante)}</span><br><span class="s">${j.AñosFederado} años federado${isCT()?' · '+esc(j.Teléfono):''}</span></span></div>`}).join('')}</div></div>
+    <div class="card" style="grid-column:1/-1"><h3>Cuerpo técnico</h3>
+      ${tableHTML(DB.CUERPO_TECNICO,[{h:'Nombre',f:c=>esc(c.Nombre+' '+c.Apellidos)},{h:'Cargo',k:'Cargo'},{h:'Titulación',k:'Titulación'},{h:'Equipos (desde)',f:c=>DB.DIRIGE.filter(d=>d.DNI_CT===c.DNI).map(d=>esc(byKey('EQUIPO','CodEquipo',d.CodEquipo).Nombre)+' ('+dShort(d.FechaIncorporación)+' '+d.FechaIncorporación.slice(-4)+')').join(', ')},{h:'Email',k:'Email'}])}</div>
+  </div>`;
+};
+
+R.tablas=()=>{
+  const names=Object.keys(META);
+  const sel=S.sel.table;
+  const order=sel?[sel].concat(names.filter(n=>n!==sel)):names;
+  return head('Tablas de la base de datos',[],'Las 17 relaciones del modelo, con la clave primaria en rojo y las claves ajenas en cursiva')+
+  `<div class="seltool">${names.map(n=>`<button data-act="table:${n}" aria-pressed="${n===sel}">${n}</button>`).join('')}</div>
+  <div class="tbl-sec">${order.map(n=>{const m=META[n];const rows=n==='ASISTE'?DB.ASISTE.concat(S.extraWell.map(w=>Object.assign({},w))):DB[n];
+    return `<section id="t-${n}"><h3>${n} <span class="pill ${m.kind==='E'?'p-mut':'p-acc'}">${m.kind==='E'?'Entidad':'N:M'}</span></h3><p>${esc(m.desc)}</p>
+    <div class="tbl"><table><thead><tr>${m.cols.map(c=>`<th class="${c.role.includes('pk')?'pk':''} ${c.role.includes('fk')?'fk':''}" title="${esc(c.type)}">${esc(c.label)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${m.cols.map(c=>`<td class="${c.role.includes('pk')?'key':''}">${c.k==='Contraseña'?'••••••':esc(r[c.k]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`}).join('')}</div>`;
+};
+
+renderProfiles();
+</script>
+
+</body></html>
