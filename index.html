@@ -164,7 +164,7 @@ form.well{display:grid;gap:12px}
       <button class="role-btn" id="r-ct" aria-pressed="false"><b>Cuerpo técnico</b><span>Toda la plantilla</span></button>
     </div>
     <div class="profiles" id="profiles"></div>
-    <p class="login-note">Datos de ejemplo. En la app real se entra con el Email y la Contraseña de las tablas JUGADOR o CUERPO_TECNICO.</p>
+    <p class="login-note"><span id="fuente">Datos de ejemplo.</span> En la app real se entra con el Email y la Contraseña de las tablas JUGADOR o CUERPO_TECNICO.</p>
   </div>
 </div>
 
@@ -449,7 +449,42 @@ R.tablas=()=>{
     <div class="tbl"><table><thead><tr>${m.cols.map(c=>`<th class="${c.role.includes('pk')?'pk':''} ${c.role.includes('fk')?'fk':''}" title="${esc(c.type)}">${esc(c.label)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${m.cols.map(c=>`<td class="${c.role.includes('pk')?'key':''}">${c.k==='Contraseña'?'••••••':esc(r[c.k]??'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`}).join('')}</div>`;
 };
 
+/* ===== Conexión con Supabase ===== */
+const SUPABASE_URL='https://rpvaumjyivbgrxxnoscv.supabase.co';
+const SUPABASE_KEY='sb_publishable_dp83dizxQ8C_BeqNsDvfQg_b7nIAG1K';
+const SB_ORDER={partido:'cod_partido',asiste:'cod_sesion,dni_jugador'};
+const SB_MAP={"equipo": ["EQUIPO", [["cod_equipo", "CodEquipo", "s"], ["nombre", "Nombre", "s"], ["club", "Club", "s"], ["categoria", "Categoría", "s"], ["genero", "Género", "s"], ["division", "División", "s"]]], "cuerpo_tecnico": ["CUERPO_TECNICO", [["dni", "DNI", "s"], ["nombre", "Nombre", "s"], ["apellidos", "Apellidos", "s"], ["cargo", "Cargo", "s"], ["titulacion", "Titulación", "s"], ["telefono", "Teléfono", "s"], ["email", "Email", "s"], ["contrasena", "Contraseña", "s"]]], "jugador": ["JUGADOR", [["dni", "DNI", "s"], ["nombre", "Nombre", "s"], ["apellidos", "Apellidos", "s"], ["fecha_nacimiento", "FechaNacimiento", "d"], ["genero", "Género", "s"], ["posicion", "Posición", "s"], ["dorsal", "Dorsal", "n"], ["altura_cm", "Altura", "n"], ["peso_kg", "Peso", "n"], ["pierna_dominante", "PiernaDominante", "s"], ["anos_federado", "AñosFederado", "n"], ["telefono", "Teléfono", "s"], ["email", "Email", "s"], ["contrasena", "Contraseña", "s"], ["cod_equipo", "CodEquipo", "s"]]], "macrociclo": ["MACROCICLO", [["cod_macrociclo", "CodMacrociclo", "s"], ["nombre", "Nombre", "s"], ["temporada", "Temporada", "s"], ["fecha_inicio", "FechaInicio", "d"], ["fecha_fin", "FechaFin", "d"], ["objetivo_general", "ObjetivoGeneral", "s"], ["modelo_periodizacion", "ModeloPeriodización", "s"], ["cod_equipo", "CodEquipo", "s"]]], "mesociclo": ["MESOCICLO", [["cod_mesociclo", "CodMesociclo", "s"], ["nombre", "Nombre", "s"], ["tipo", "Tipo", "s"], ["fecha_inicio", "FechaInicio", "d"], ["fecha_fin", "FechaFin", "d"], ["objetivo", "Objetivo", "s"], ["cod_macrociclo", "CodMacrociclo", "s"]]], "microciclo": ["MICROCICLO", [["cod_microciclo", "CodMicrociclo", "s"], ["num_semana", "NºSemana", "n"], ["tipo", "Tipo", "s"], ["fecha_inicio", "FechaInicio", "d"], ["fecha_fin", "FechaFin", "d"], ["carga_planificada_ua", "CargaPlanificada", "n"], ["objetivo", "Objetivo", "s"], ["cod_mesociclo", "CodMesociclo", "s"]]], "sesion": ["SESION", [["cod_sesion", "CodSesión", "s"], ["fecha", "Fecha", "d"], ["hora", "Hora", "h"], ["duracion_min", "Duración", "n"], ["lugar", "Lugar", "s"], ["tipo", "Tipo", "s"], ["objetivo", "Objetivo", "s"], ["rpe_previsto", "RPEPrevisto", "n"], ["estado", "Estado", "s"], ["cod_microciclo", "CodMicrociclo", "s"], ["dni_ct", "DNI_CT", "s"]]], "ejercicio": ["EJERCICIO", [["cod_ejercicio", "CodEjercicio", "s"], ["nombre", "Nombre", "s"], ["descripcion", "Descripción", "s"], ["contenido", "Contenido", "s"], ["zona_corporal", "ZonaCorporal", "s"], ["material", "Material", "s"], ["ejemplo", "Ejemplo", "s"]]], "partido": ["PARTIDO", [["cod_partido", "CodPartido", "s"], ["fecha", "Fecha", "d"], ["hora", "Hora", "h"], ["rival", "Rival", "s"], ["competicion", "Competición", "s"], ["jornada", "Jornada", "s"], ["condicion", "Condición", "s"], ["pabellon", "Pabellón", "s"], ["goles_favor", "GolesFavor", "n"], ["goles_contra", "GolesContra", "n"], ["faltas_cometidas", "FaltasCometidas", "n"], ["cod_microciclo", "CodMicrociclo", "s"]]], "test": ["TEST", [["cod_test", "CodTest", "s"], ["nombre", "Nombre", "s"], ["tipo", "Tipo", "s"], ["unidad", "Unidad", "s"], ["protocolo", "Protocolo", "s"]]], "dirige": ["DIRIGE", [["cod_equipo", "CodEquipo", "s"], ["dni_ct", "DNI_CT", "s"], ["fecha_incorporacion", "FechaIncorporación", "d"]]], "juega": ["JUEGA", [["cod_partido", "CodPartido", "s"], ["dni_jugador", "DNI_Jugador", "s"], ["titular", "Titular", "b"], ["minutos_jugados", "MinutosJugados", "n"], ["rotaciones", "Rotaciones", "n"], ["goles", "Goles", "n"], ["asistencias", "Asistencias", "n"], ["tiros_a_puerta", "TirosAPuerta", "n"], ["tiros_fuera", "TirosFuera", "n"], ["perdidas", "Pérdidas", "n"], ["recuperaciones", "Recuperaciones", "n"], ["faltas_cometidas", "FaltasCometidas", "n"], ["tarjetas_amarillas", "TarjetasAmarillas", "n"], ["tarjeta_roja", "TarjetaRoja", "b"], ["paradas", "Paradas", "n"], ["goles_encajados", "GolesEncajados", "n"], ["rpe", "RPE", "n"], ["distancia_total_m", "DistanciaTotal", "n"], ["sprints", "Sprints", "n"], ["valoracion", "Valoración", "n"]]], "asiste": ["ASISTE", [["cod_sesion", "CodSesión", "s"], ["dni_jugador", "DNI_Jugador", "s"], ["minutos", "Minutos", "n"], ["rpe", "RPE", "n"], ["fc_media_ppm", "FCMedia", "n"], ["fc_max_ppm", "FCMáx", "n"], ["distancia_total_m", "DistanciaTotal", "n"], ["distancia_alta_intensidad_m", "DistanciaAltaIntensidad", "n"], ["sprints", "Sprints", "n"], ["aceleraciones", "Aceleraciones", "n"], ["deceleraciones", "Deceleraciones", "n"], ["observaciones", "Observaciones", "s"], ["horas_sueno", "HorasSueño", "n"], ["calidad_sueno", "CalidadSueño", "n"], ["fatiga", "Fatiga", "n"], ["dolor_muscular", "DolorMuscular", "n"], ["estres", "Estrés", "n"], ["estado_animo", "EstadoÁnimo", "n"]]], "compone": ["COMPONE", [["cod_sesion", "CodSesión", "s"], ["cod_ejercicio", "CodEjercicio", "s"], ["orden", "Orden", "n"], ["parte", "Parte", "s"], ["series", "Series", "n"], ["repeticiones", "Repeticiones", "n"], ["duracion_serie_min", "DuraciónSerie", "n"], ["descanso_min", "Descanso", "n"], ["rpe_previsto", "RPEPrevisto", "n"], ["velocidad_ejecucion", "VelocidadEjecución", "s"]]], "ejecuta": ["EJECUTA", [["dni_jugador", "DNI_Jugador", "s"], ["cod_ejercicio", "CodEjercicio", "s"], ["fecha", "Fecha", "d"], ["series_realizadas", "SeriesRealizadas", "n"], ["repeticiones_realizadas", "RepeticionesRealizadas", "n"], ["carga_kg", "CargaKg", "n"], ["porcentaje_1rm", "%1RM", "n"], ["velocidad_media_ms", "VelocidadMedia", "n"], ["rpe", "RPE", "n"]]], "diagnostica": ["DIAGNOSTICA", [["dni_jugador", "DNI_Jugador", "s"], ["dni_ct", "DNI_CT", "s"], ["fecha_lesion", "FechaLesión", "d"], ["tipo", "Tipo", "s"], ["zona_corporal", "ZonaCorporal", "s"], ["gravedad", "Gravedad", "s"], ["mecanismo", "Mecanismo", "s"], ["fecha_alta_prevista", "FechaAltaPrevista", "d"], ["fecha_alta", "FechaAlta", "d"], ["tratamiento", "Tratamiento", "s"]]], "evalua": ["EVALUA", [["dni_jugador", "DNI_Jugador", "s"], ["cod_test", "CodTest", "s"], ["fecha", "Fecha", "d"], ["resultado", "Resultado", "n"], ["observaciones", "Observaciones", "s"]]]};
+const sbFmt=(v,t)=>{
+  if(v===null||v===undefined)return '';
+  if(t==='d'){const [y,m,d]=String(v).split('-');return d+'/'+m+'/'+y}
+  if(t==='h')return String(v).slice(0,5);
+  if(t==='b')return v?'Sí':'No';
+  if(t==='n')return String(v).replace('.',',');
+  return String(v);
+};
+async function cargarSupabase(){
+  try{
+    const tablas=Object.keys(SB_MAP);
+    const res=await Promise.all(tablas.map(async t=>{
+      const o=SB_ORDER[t]?'&order='+SB_ORDER[t]:'';
+      const r=await fetch(SUPABASE_URL+'/rest/v1/'+t+'?select=*'+o,{headers:{apikey:SUPABASE_KEY}});
+      if(!r.ok)throw new Error(t+': '+r.status);
+      return r.json();
+    }));
+    tablas.forEach((t,i)=>{
+      const [clave,cols]=SB_MAP[t];
+      DB[clave]=res[i].map(fila=>{const o={};cols.forEach(([c,k,tp])=>o[k]=sbFmt(fila[c],tp));return o});
+    });
+    if(S.user)go(S.view);else renderProfiles();
+    document.body.dataset.fuente='supabase';
+    const f=document.getElementById('fuente');if(f)f.textContent='● Conectado a Supabase: datos en vivo.';
+    console.log('Datos cargados desde Supabase');
+  }catch(e){
+    console.warn('No se pudo conectar con Supabase, se usan los datos de ejemplo',e);
+  }
+}
 renderProfiles();
+cargarSupabase();
 </script>
 
 </body></html>
